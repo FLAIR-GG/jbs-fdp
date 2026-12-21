@@ -1,48 +1,50 @@
-@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+# Migrated on 2026-12-21 from the bank's reference-implementation FDP at https://jbs.linkeddata.systems
+# by FLAIR-GG/scripts/fdp_to_lean_fdp.py.
+
+@prefix : <https://flair-gg.github.io/jbs-fdp/fdp/index/catalog.ttl#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
-@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
-@prefix fdp:     <https://w3id.org/fdp/fdp-o#> .
-@prefix r3d:     <http://www.re3data.org/schema/3-0#> .
-@prefix ldp:     <http://www.w3.org/ns/ldp#> .
-@prefix pim:     <http://www.w3.org/2000/10/swap/pim/doc#> .
-@prefix vcard:   <http://www.w3.org/2006/vcard/ns#> .
-@prefix ejp:     <https://w3id.org/ejp-rd/vocabulary#> .
-@prefix :        <https://raw.githubusercontent.com/FLAIR-GG/jbs-fdp/main/fdp/index/catalog.ttl#> .
+@prefix ejp: <https://w3id.org/ejp-rd/vocabulary#> .
+@prefix fdp: <https://w3id.org/fdp/fdp-o#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+@prefix pim: <http://www.w3.org/2000/10/swap/pim/doc#> .
+@prefix r3d: <http://www.re3data.org/schema/3-0#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# The FAIR Data Point of one FLAIR-GG germplasm bank. Replace every XXX.
-#
-# FLAIR-GG additions to the Lean FDP template, so the FLAIR-GG FDP Index and Virtual Platform (VP)
-# see this FDP as they saw the bank's old reference-implementation FDP:
-#   - fdp:FAIRDataPoint and ejp:vpConnection ejp:VPDiscoverable: the VP lists only FDPs with both;
-#   - fdp:metadataCatalog next to fdp:hasCatalog: the Index and FDP clients follow metadataCatalog;
-#   - dcat:contactPoint with vcard:url: the VP groups everything it finds by this contact URL.
-
-# This FDP is a hash IRI in this document, like every catalog, so it dereferences to this Turtle.
-:fdp
-    a fdp:MetadataService, fdp:FAIRDataPoint, r3d:Repository ;
-    dcterms:title "Jbs FDP: XXX full name of the germplasm bank"@en ;
-    dcterms:description "XXX What the bank is, who runs it and what it conserves."@en ;
-    dcterms:publisher :publisher-curator ;
-    # Both addresses identify this FDP: the canonical IRI and the website that serves it (with text/turtle).
-    dcterms:identifier "https://raw.githubusercontent.com/FLAIR-GG/jbs-fdp/main/fdp/index/catalog.ttl#fdp" ,
-        "https://flair-gg.github.io/jbs-fdp/" ;
-    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+:fdp a r3d:Repository,
+        fdp:FAIRDataPoint,
+        fdp:MetadataService ;
+    dcterms:accessRights :access-rights ;
+    dcterms:description "El Jardín Botànico de Sóller se inició en el año 1985 y se abrió al público en el año 1992 como centro de conservación, búsqueda y aprendizaje de la flora mediterrànea y especialmente de la flora baleárica. ----- The Sóller Botanical Garden was established in 1985 and opened to the public in 1992 as a center for the conservation, research, and study of Mediterranean flora, with a special focus on Balearic flora." ;
+    dcterms:hasPart <https://flair-gg.github.io/jbs-fdp/fdp/index/contributors.ttl> ;
+    dcterms:identifier "https://flair-gg.github.io/jbs-fdp/",
+        "https://flair-gg.github.io/jbs-fdp/fdp/index/catalog.ttl#fdp" ;
+    dcterms:issued "2025-01-09T14:33:31.945544+00:00"^^xsd:dateTime ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
-    dcat:landingPage <https://flair-gg.github.io/jbs-fdp/> ;
-    dcat:contactPoint [ a vcard:Agent ; vcard:url <https://example.org/XXX-contact-page> ] ;
-    dcat:keyword "Germplasm" ;
-    ejp:vpConnection ejp:VPDiscoverable ;
+    dcterms:license <http://rdflicense.appspot.com/rdflicense/cc-by-nc-nd3.0> ;
+    dcterms:modified "2026-11-25T10:05:12.273427+00:00"^^xsd:dateTime ;
+    dcterms:publisher :publisher ;
+    dcterms:title "Banco de Germoplasma del Jardí Botànic de Sóller" ;
     pim:persistencePolicy <https://github.com/FLAIR-GG/jbs-fdp/blob/main/PERSISTENCE.md> ;
-    dcterms:modified "2026-12-21"^^xsd:date ;
-    dcterms:hasPart <https://raw.githubusercontent.com/FLAIR-GG/jbs-fdp/main/fdp/index/contributors.ttl> ;
-    # The catalog documents themselves, for clients that follow LDP containment.
-    ldp:contains
-        <https://raw.githubusercontent.com/FLAIR-GG/jbs-fdp/main/fdp/catalogs/catalog.ttl> ;
-    fdp:hasCatalog
-        <https://raw.githubusercontent.com/FLAIR-GG/jbs-fdp/main/fdp/catalogs/catalog.ttl#catalog> ;
-    fdp:metadataCatalog
-        <https://raw.githubusercontent.com/FLAIR-GG/jbs-fdp/main/fdp/catalogs/catalog.ttl#catalog> .
+    dcat:contactPoint [ a vcard:Agent ;
+            vcard:url <https://mucbo.org/es/contacto/> ] ;
+    dcat:keyword "Administrative",
+        "Germplasm",
+        "Location" ;
+    dcat:landingPage <https://flair-gg.github.io/jbs-fdp/> ;
+    dcat:theme vcard:Location,
+        <https://herculescrue.github.io/ROH/roh/#Administrative> ;
+    ldp:contains <https://flair-gg.github.io/jbs-fdp/fdp/catalogs/catalog.ttl> ;
+    ejp:personalData "false" ;
+    ejp:vpConnection ejp:VPDiscoverable ;
+    fdp:hasCatalog <https://flair-gg.github.io/jbs-fdp/fdp/catalogs/catalog.ttl#catalog> ;
+    fdp:metadataCatalog <https://flair-gg.github.io/jbs-fdp/fdp/catalogs/catalog.ttl#catalog> .
 
-:publisher-curator a foaf:Person ; foaf:name "markwilkinson" ; foaf:homepage <https://github.com/markwilkinson> .
+:access-rights a dcterms:RightsStatement ;
+    dcterms:description "This resource has no access restriction" .
+
+:publisher a foaf:Agent ;
+    foaf:name "Mark D. Wilkinson and Santiago Moreno-Vázquez" .
+
